@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD - Universitas Negeri Jakarta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === RESET & GLOBAL STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* Container utama agar tampilan di Desktop menyerupai bentuk layar HP (App-view) seperti gambar */
+        .wrapper-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            background-color: #232323;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* === 1. HALAMAN LOGIN (Sesuai Gambar 1) === */
+        .login-screen {
+            padding: 30px 20px;
+            display: block; /* Default awal ditampilkan */
+        }
+
+        .login-title-container {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 35px;
+        }
+
+        .login-title-container h1 {
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-login { color: #e74c3c; }
+        .brand-siakad { color: #5dade2; margin-left: 5px; }
+        
+        .brand-univ {
+            color: #eb984e;
+            font-size: 19px;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        .login-card {
+            background-color: #fdfdfd;
+            border-radius: 2px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .login-card h2 {
+            color: #3498db;
+            font-size: 19px;
+            font-weight: 400;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e8e8;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            margin-bottom: 16px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px 35px 11px 12px;
+            border: 1px solid #ccd1d1;
+            border-radius: 3px;
+            font-size: 13.5px;
+            color: #555555;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: #bdc3c7;
+        }
+
+        /* Icon kotak kecil di sisi kanan input sesuai gambar */
+        .input-group .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        /* Keamanan / Captcha style */
+        .captcha-header {
+            background-color: #838946;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 15px;
+            border-radius: 3px 3px 0 0;
+            border: 1px solid #838946;
+        }
+
+        .captcha-input {
+            border-top: none !important;
+            border-radius: 0 0 3px 3px !important;
+        }
+
+        .login-btn-container {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-submit {
+            background-color: #418bca;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background-color: #3276b1;
+        }
+
+        .lupa-pass-bar {
+            background-color: #4ba3e3;
+            color: white;
+            padding: 12px 15px;
+            font-size: 14px;
+            display: block;
+            text-decoration: none;
+            margin-top: 25px;
+            border-radius: 2px;
+        }
+
+        .lupa-pass-bar i {
+            margin-right: 5px;
+        }
+
+        .info-akademik-footer {
+            text-align: center;
+            margin-top: 35px;
+            border-top: 1px solid #444444;
+            padding-top: 25px;
+        }
+
+        .info-akademik-footer h3 {
+            color: #4ba3e3;
+            font-size: 20px;
+            font-weight: 400;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-akademik-footer h3 i {
+            color: #e74c3c;
+            font-size: 16px;
+        }
+
+        .info-akademik-footer p {
+            color: #eb984e;
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+
+        /* === 2. HALAMAN DASHBOARD (Sesuai Gambar 2 & 3) === */
+        .dashboard-screen {
+            display: none; /* Disembunyikan sebelum login sukses */
+            background-color: #fcf6eb;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Navbar Atas */
+        .navbar-top {
+            background-color: #3b5f43;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .navbar-top .logo-unj-box {
+            background-color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            height: 42px;
+        }
+
+        .navbar-top .logo-unj-box img {
+            height: 34px;
+            width: auto;
+        }
+
+        .navbar-top .menu-burger {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Bar waktu dan tanggal realtime */
+        .realtime-bar {
+            display: flex;
+            padding: 18px 16px;
+            gap: 12px;
+        }
+
+        .pill-date {
+            background-color: #fbe68f;
+            color: #4a4a4a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .pill-time {
+            background-color: #b03838;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Kotak Greeting */
+        .greeting-card {
+            background-color: #fbe68f;
+            margin: 0 16px;
+            padding: 28px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 5;
+        }
+
+        .greeting-card h2 {
+            color: #b03838;
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .greeting-card p {
+            color: #b03838;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        /* Bagian bawah berlatar hijau tua (Gambar 2 & 3) */
+        .green-content-zone {
+            background-color: #637b67;
+            margin-top: -25px;
+            padding: 45px 16px 30px 16px;
+            border-radius: 24px 24px 0 0;
+            flex-grow: 1;
+        }
+
+        /* Grid data kuliah */
+        .academic-info-grid {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .academic-stats-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 15px 12px;
+            flex: 1.8;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .academic-stats-card h4 {
+            color: #4a4a4a;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .stats-box-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+
+        .value-box {
+            width: 42px;
+            height: 34px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .box-semester { background-color: #557b65; }
+        .box-ipk { background-color: #b03838; }
+        .box-sks { background-color: #fbe68f; color: #4a4a4a; }
+
+        .schedule-alert-card {
+            background-color: #b03838;
+            color: white;
+            border-radius: 12px;
+            padding: 15px 8px;
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .schedule-alert-card h4 {
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .schedule-alert-card a {
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 1.3;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* === 3. MENU AKSES CEPAT (Sesuai Gambar 3) === */
+        .menu-section-title {
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-access-box {
+            background-color: #cbe6cd;
+            border-radius: 16px;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .grid-item {
+            background-color: white;
+            border-radius: 12px;
+            padding: 18px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.1s ease;
+        }
+
+        .grid-item:active {
+            transform: scale(0.97);
+        }
+
+        /* Icon pembungkus kustom sesuai gambar 3 */
+        .icon-container {
+            font-size: 34px;
+            color: #637b67;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .grid-item span {
+            font-size: 12px;
+            font-weight: bold;
+            color: #557b65;
+        }
+
+        /* Kustom susunan icon spesial SIPMA (Dua Icon bertumpuk) */
+        .sipma-icon-stack {
+            position: relative;
+        }
+        .sipma-sub-icon {
+            font-size: 14px;
+            position: absolute;
+            right: -6px;
+            bottom: -2px;
+            background-color: white;
+            padding: 1px;
+            border-radius: 2px;
+        }
+
+        /* === RESPONSIVITAS MODE DEKSTOP === */
+        @media (min-width: 768px) {
+            body {
+                background-color: #1a1a1a;
+                padding: 20px 0;
+            }
+            .wrapper-container {
+                border-radius: 12px;
+                min-height: 850px;
+                max-height: 900px;
+                /* Memunculkan scroll internal layaknya simulator aplikasi mobile */
+                overflow-y: scroll; 
+            }
+            /* Custom scrollbar untuk keindahan desktop view */
+            .wrapper-container::-webkit-scrollbar {
+                width: 6px;
+            }
+            .wrapper-container::-webkit-scrollbar-track {
+                background: #232323;
+            }
+            .wrapper-container::-webkit-scrollbar-thumb {
+                background: #444444;
+                border-radius: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper-container">
+        
+        <div id="loginSection" class="login-screen">
+            <div class="login-title-container">
+                <h1><span class="brand-login">Login</span><span class="brand-siakad">Siakad</span></h1>
+                <div class="brand-univ">Universitas Negeri Jakarta</div>
+            </div>
+
+            <div class="login-card">
+                <h2>Silakan Login</h2>
+                
+                <form id="siakadLoginForm" onsubmit="executeMockLogin(event)">
+                    <div class="form-field">
+                        <label>NIM/NIDN/NUPTK</label>
+                        <div class="input-group">
+                            <input type="text" id="userInput" placeholder="Username/NIM/NIDN/NIDK/NUPTK" required>
+                            <i class="fa-regular fa-square input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Password</label>
+                        <div class="input-group">
+                            <input type="password" placeholder="Password" required>
+                            <i class="fa-regular fa-square input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Pertanyaan keamanan <span style="color:#e74c3c">*</span></label>
+                        <div class="captcha-header">
+                            Hitung 1+1?
+                        </div>
+                        <div class="input-group">
+                            <input type="text" class="captcha-input" placeholder="Jawaban" required>
+                            <i class="fa-regular fa-square input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="login-btn-container">
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-regular fa-square"></i> Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <a href="#" class="lupa-pass-bar">
+                <i class="fa-regular fa-square"></i> Lupa Password
+            </a>
+
+            <div class="info-akademik-footer">
+                <h3><i class="fa-regular fa-square"></i> Info Akademik :</h3>
+                <p>Sistem Informasi Akademik (SIAKAD)</p>
+            </div>
+        </div>
+
+
+        <div id="dashboardSection" class="dashboard-screen">
+            
+            <div class="navbar-top">
+                <div class="logo-unj-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Lambang_baru_UNJ.png" alt="Logo UNJ">
+                </div>
+                <i class="fa-solid fa-bars menu-burger"></i>
+            </div>
+
+            <div class="realtime-bar">
+                <div id="currentDateBox" class="pill-date">Memuat Tanggal...</div>
+                <div class="pill-time"><span id="currentTimeBox">00.00</span> WIB</div>
+            </div>
+
+            <div class="greeting-card">
+                <h2>Hai,<br><span id="studentNameDisplay">Mahasiswa</span></h2>
+                <p>Siap untuk beraktivitas?</p>
+            </div>
+
+            <div class="green-content-zone">
+                
+                <div class="academic-info-grid">
+                    <div class="academic-stats-card">
+                        <h4>Informasi Perkuliahan</h4>
+                        <div class="stats-box-row">
+                            <div class="stat-column">
+                                <span>Semester</span>
+                                <div class="value-box box-semester">2</div>
+                            </div>
+                            <div class="stat-column">
+                                <span>IPK</span>
+                                <div class="value-box box-ipk">3.31</div>
+                            </div>
+                            <div class="stat-column">
+                                <span>SKS</span>
+                                <div class="value-box box-sks">46</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-alert-card">
+                        <h4>!! Anda<br>Memiliki<br>Jadwal<br>Kuliah<br>Hari Ini !!</h4>
+                        <a href="#">Lihat<br>Jadwal<br>Perkuliahan<br><i class="fa-solid fa-chevron-right" style="font-size: 9px; margin-top:3px;"></i></a>
+                    </div>
+                </div>
+
+                <div class="menu-section-title">AKSES CEPAT APLIKASI</div>
+                
+                <div class="quick-access-box">
+                    
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span>SIAKAD (OLD)</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span>SIMTA</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span>SIPERAN</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-regular fa-envelope"></i></div>
+                        <span>EMAIL</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-table-cells-large"></i></div>
+                        <span>LMS</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-table-cells-large"></i></div>
+                        <span>MOOCs UNJ</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-globe"></i></div>
+                        <span>WEBSITE UNJ</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-book-open"></i></div>
+                        <span>LP3M</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-book"></i></div>
+                        <span>SIPASCA</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-book"></i></div>
+                        <span>LSP</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container"><i class="fa-solid fa-chart-line"></i></div>
+                        <span>TRACER STUDY</span>
+                    </a>
+
+                    <a href="#" class="grid-item">
+                        <div class="icon-container sipma-icon-stack">
+                            <i class="fa-solid fa-globe"></i>
+                            <i class="fa-solid fa-graduation-cap sipma-sub-icon"></i>
+                        </div>
+                        <span>SIPMA</span>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Fungsi simulasi perpindahan Halaman Login ke Dashboard
+        function executeMockLogin(event) {
+            event.preventDefault(); // Menahan reload bawaan form
+            
+            // Mengambil teks dari input NIM / Nama / Kode Pengguna
+            const typedUser = document.getElementById('userInput').value;
+            
+            // Masukkan data input ke teks penyambutan dashboard
+            if(typedUser.trim() !== "") {
+                document.getElementById('studentNameDisplay').innerText = typedUser;
+            }
+
+            // Sembunyikan form login, munculkan Dashboard utama
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'flex';
+        }
+
+        // Fungsi Waktu Real-Time Sistem (Hari, Tanggal, Jam)
+        function startRealTimeClock() {
+            const runningTime = new Date();
+            
+            // Pengaturan konversi tanggal lokal Indonesia asli
+            const dateOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const localIndonesianDate = runningTime.toLocaleDateString('id-ID', dateOptions);
+            
+            // Pengaturan pembuatan jam & menit kembar (HH.MM)
+            const hours = String(runningTime.getHours()).padStart(2, '0');
+            const minutes = String(runningTime.getMinutes()).padStart(2, '0');
+            const localIndonesianTime = `${hours}.${minutes}`;
+
+            // Salurkan hasil ke elemen DOM ID masing-masing
+            document.getElementById('currentDateBox').innerText = localIndonesianDate;
+            document.getElementById('currentTimeBox').innerText = localIndonesianTime;
+        }
+
+        // Jalankan fungsi waktu saat pertama kali dimuat & perbarui berkala tiap 1 detik
+        startRealTimeClock();
+        setInterval(startRealTimeClock, 1000);
+    </script>
+</body>
+</html>
